@@ -1,0 +1,17 @@
+I work on compilers for ML. Most of my time goes into upstream LLVM/MLIR, mainly the `arith` and `vector` dialects and APFloat. Before that I wrote the compiler for a custom NPU at Tranxform (TVM BYOC), and before that I was at TSMC.
+
+LLVM: 15 PRs merged, 7 open, 21 reviews. [PRs](https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3ATim096) / [reviews](https://github.com/llvm/llvm-project/pulls?q=is%3Apr+reviewed-by%3ATim096+-author%3ATim096)
+
+Some of the things I fixed:
+
+- [#214919](https://github.com/llvm/llvm-project/pull/214919) APFloat: a `Float8E8M0FNU` NaN came out of `convert` as Inf.
+- [#216056](https://github.com/llvm/llvm-project/pull/216056) APFloat: `convert` didn't report a sign or a zero the target format can't hold. MLIR folded `truncf -2.0 to f8E8M0FNU` and crashed printing it.
+- [#215123](https://github.com/llvm/llvm-project/pull/215123) arith: constant folders for `scaling_extf` / `scaling_truncf`, tested on every input pair.
+- [#214637](https://github.com/llvm/llvm-project/pull/214637) arith: `ceildivsi` didn't fold with an `INT_MIN` operand.
+- [#221293](https://github.com/llvm/llvm-project/pull/221293) linalg: `insert_slice` vectorization ignored strides. Stride 3 landed in rows 0 and 1.
+- [#221307](https://github.com/llvm/llvm-project/pull/221307) VectorToSCF: transfer ops inside `vector.mask` broke the pass.
+- [#221248](https://github.com/llvm/llvm-project/pull/221248) vector-to-gpu: transposed `transfer_write` to a transposed MMA store.
+- [#221308](https://github.com/llvm/llvm-project/pull/221308) AMDGPU: the masked load lowering dropped `alignment`, so an `align 16` load became `align 2`.
+- [#221384](https://github.com/llvm/llvm-project/pull/221384) complex: `(a - b) + b -> a` and `exp(log(a)) -> a` folded without fast-math.
+
+tseng.tim096@gmail.com / [LinkedIn](https://www.linkedin.com/in/tim-tseng-a28246264/) / Hsinchu, Taiwan
