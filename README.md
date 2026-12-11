@@ -1,6 +1,6 @@
-I work on compilers for ML. Most of my time goes into upstream LLVM/MLIR, mainly the `arith` and `vector` dialects and APFloat. Before that I wrote the compiler for a custom NPU at Tranxform (TVM BYOC), and before that I was at TSMC.
+I work on compilers for ML. Most of my time goes into upstream LLVM/MLIR, mainly the `arith` and `vector` dialects and APFloat, and I have commit access to llvm-project. Before that I wrote the compiler for a custom NPU at Tranxform (TVM BYOC), and before that I was at TSMC.
 
-LLVM: 15 PRs merged, 7 open, 21 reviews. [PRs](https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3ATim096) / [reviews](https://github.com/llvm/llvm-project/pulls?q=is%3Apr+reviewed-by%3ATim096+-author%3ATim096)
+LLVM: 17 PRs merged, 5 open, 37 reviews. [PRs](https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3ATim096) / [reviews](https://github.com/llvm/llvm-project/pulls?q=is%3Apr+reviewed-by%3ATim096+-author%3ATim096)
 
 Some of the things I fixed:
 
@@ -12,6 +12,7 @@ Some of the things I fixed:
 - [#221307](https://github.com/llvm/llvm-project/pull/221307) VectorToSCF: transfer ops inside `vector.mask` broke the pass.
 - [#221248](https://github.com/llvm/llvm-project/pull/221248) vector-to-gpu: transposed `transfer_write` to a transposed MMA store.
 - [#221308](https://github.com/llvm/llvm-project/pull/221308) AMDGPU: the masked load lowering dropped `alignment`, so an `align 16` load became `align 2`.
+- [#221385](https://github.com/llvm/llvm-project/pull/221385) vector: unrolling or narrowing a `vector.load` dropped `alignment` and `nontemporal`. The alignment is now recomputed from the offset.
 - [#221384](https://github.com/llvm/llvm-project/pull/221384) complex: `(a - b) + b -> a` and `exp(log(a)) -> a` folded without fast-math.
 
 tseng.tim096@gmail.com / [LinkedIn](https://www.linkedin.com/in/tim-tseng-a28246264/) / Hsinchu, Taiwan
