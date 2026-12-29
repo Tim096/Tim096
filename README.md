@@ -1,6 +1,8 @@
-I work on compilers for ML. Most of my time goes into upstream LLVM/MLIR, mainly the `arith` and `vector` dialects and APFloat, and I have commit access to llvm-project. Before that I wrote the compiler for a custom NPU at Tranxform (TVM BYOC), and before that I was at TSMC.
+I'm a compiler and LLM inference engineer. I have commit access in LLVM/MLIR and work mostly on `arith`, `vector`, `APFloat`, and GPU decoding kernels in Triton. Before this I wrote the TVM BYOC compiler for an NPU startup (Tranxform); before that I was at TSMC.
 
-LLVM: 17 PRs merged, 5 open, 37 reviews. [PRs](https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3ATim096) / [reviews](https://github.com/llvm/llvm-project/pulls?q=is%3Apr+reviewed-by%3ATim096+-author%3ATim096)
+`triton-decode` ([repo](https://github.com/Tim096/triton-decode)): Triton + CUDA Graph LLM decoding engine for Hugging Face models (no model code edits, 911 tests). Split-KV FP16/INT8/INT4-g32 caches (1.54x faster than `llama.cpp` at 12K ctx on RTX 3070; 24K in 3.85 GB), paged INT8 batching (1,511 tok/s), continuous batching with chunked prefill & preemption, and lossless speculative decoding (2.24x).
+
+LLVM: 18 PRs merged, 5 open, 53 reviews. [PRs](https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3ATim096) / [reviews](https://github.com/llvm/llvm-project/pulls?q=is%3Apr+reviewed-by%3ATim096+-author%3ATim096)
 
 Some of the things I fixed:
 
